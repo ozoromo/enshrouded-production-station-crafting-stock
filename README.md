@@ -19,10 +19,22 @@
            mod.json
            src/mod.lua
 
-5. Start the server.
-   - Windows: start it as usual.
-   - Linux (Wine): `WINEDLLOVERRIDES="dbghelp=native,builtin" wine enshrouded_server.exe`
-   - Linux (Proton): `WINEDLLOVERRIDES="dbghelp=native,builtin" proton run enshrouded_server.exe`
+5. Start the server. On Windows, start it as usual. On Linux the loader only runs when
+   `dbghelp` is overridden, so set `WINEDLLOVERRIDES` for the server process. The
+   commands below start the server in the background and follow its log until it exits.
+
+   Proton:
+
+   ```bash
+   rm -f ./logs/enshrouded_server.log; WINEDLLOVERRIDES="dbghelp=native,builtin" proton run ./enshrouded_server.exe & ENS_PID=$! ; tail -c0 -F ./logs/enshrouded_server.log --pid=$ENS_PID
+   ```
+
+   Wine:
+
+   ```bash
+   rm -f ./logs/enshrouded_server.log; WINEDLLOVERRIDES="dbghelp=native,builtin" wine ./enshrouded_server.exe & ENS_PID=$! ; tail -c0 -F ./logs/enshrouded_server.log --pid=$ENS_PID
+   ```
+
 6. Set `"enable_console": true` in `eml.json` (created next to the exe on first start) to
    see the loader's output. The mod prints one line per station and
    `station_crafting_stock: 33 station templates patched`. It stops with an error if it
